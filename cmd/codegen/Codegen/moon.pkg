@@ -1,0 +1,16 @@
+import {
+  "opraying/charts/ChartsUi",
+  "opraying/ui-runtime/UiNativePlugins",
+}
+
+import {
+  "opraying/ui-core/UiGuest" @ui_core_guest,
+  "opraying/ui-runtime/HostGuestUi",
+  "opraying/ui-runtime/HostTesting",
+  "opraying/ui-runtime/UiHost",
+  "opraying/ui-runtime/UiKitGuest",
+} for "wbtest"
+
+pkgtype(kind: "executable")
+
+supported_targets = "native"
