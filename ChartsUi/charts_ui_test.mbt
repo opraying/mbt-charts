@@ -58,3 +58,36 @@ test "theme_from_kit_env follows KitEnv dark/light mode and charts_plugin regist
   let t_dark = @charts_ui.theme_from_kit_env(dark_env)
   assert_true(t_light.text != t_dark.text)
 }
+
+///|
+test "item_rect, item_chart, and sparkline mount onto ui:custom:canvas" {
+  let rect = @charts_ui.item_rect(240.0, 140.0, left=36.0, bottom=18.0)
+  assert_eq(rect.x, 36.0)
+  assert_eq(rect.y, 4.0)
+  let item : @Ui.ViewNode[Unit, @Ui.NoEnv] = @charts_ui.item_chart(
+    @UiCanvas.DrawBatchBuilder::new(),
+    None,
+    240.0,
+    140.0,
+  )
+  match item.to_vnode() {
+    Element(tag~, children~, ..) => {
+      assert_eq(tag, "ui:zstack")
+      assert_eq(children.length(), 1)
+    }
+    _ => fail("expected zstack")
+  }
+  let sp : @Ui.ViewNode[Unit, @Ui.NoEnv] = @charts_ui.sparkline(
+    [1.0, 3.0, 2.0, 5.0],
+    @color.Color::rgba(r=59, g=130, b=246, a=255),
+  )
+  match sp.to_vnode() {
+    Element(tag~, ..) => assert_eq(tag, "ui:custom:canvas")
+    _ => fail("expected sparkline canvas")
+  }
+  let spb : @Ui.ViewNode[Unit, @Ui.NoEnv] = @charts_ui.sparkline_bytes(b"HDB1")
+  match spb.to_vnode() {
+    Element(tag~, ..) => assert_eq(tag, "ui:custom:canvas")
+    _ => fail("expected sparkline_bytes canvas")
+  }
+}

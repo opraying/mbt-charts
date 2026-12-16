@@ -13,6 +13,7 @@ import {
 }
 
 import {
+  "opraying/colors/Colors" @color,
   "opraying/charts/ChartsUi" @charts_ui,
   "opraying/caps-ui/PluginSpec",
   "opraying/ui/Ui",

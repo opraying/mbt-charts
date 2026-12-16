@@ -647,3 +647,90 @@ pub fn[Node] charts_plugin() -> @PluginSpec.FeaturePlugin[Node] {
     },
   ])
 }
+
+///|
+/// Generic item chart shell (donut, ranked bars, histogram, scatter): its canvas
+/// with optional pointer/keyboard input stream and the readout `tooltip_card`.
+pub fn[Msg, R] item_chart(
+  batch : @UiCanvas.DrawBatchBuilder,
+  tooltip : @charts.TooltipModel?,
+  width : Double,
+  height : Double,
+  on_resize~ : ((Double, Double) -> Msg?)? = None,
+  on_input~ : ((@UiHostCore.InputEvent) -> Msg?)? = None,
+  id~ : String = "charts-item-chart",
+) -> @Ui.ViewNode[Msg, R] {
+  let layers : Array[@Ui.ViewNode[Msg, R]] = [
+    declarative_canvas(
+      batch.to_bytes(),
+      width,
+      height,
+      id=id + "-canvas",
+      on_resize~,
+      on_input~,
+      wheel=Off,
+      cursor="pointer",
+    ),
+  ]
+  match tooltip {
+    Some(model) =>
+      layers.push(
+        tooltip_card(model, { x: 0.0, y: 0.0, w: width, h: height, }, id),
+      )
+    None => ()
+  }
+  layered(layers, width, height)
+}
+
+///|
+/// Plot area of an `item_chart` canvas (leaving room for axis labels).
+pub fn item_rect(
+  width : Double,
+  height : Double,
+  left~ : Double = 0.0,
+  bottom~ : Double = 0.0,
+) -> @charts.PlotRect {
+  {
+    x: left,
+    y: 4.0,
+    w: (width - left - 4.0).max(10.0),
+    h: (height - bottom - 8.0).max(10.0),
+  }
+}
+
+///|
+/// Pre-rendered sparkline canvas (no input).
+pub fn[Msg, R] sparkline_bytes(
+  batch : Bytes,
+  width~ : Double = 96.0,
+  height~ : Double = 28.0,
+  on_resize~ : ((Double, Double) -> Msg?)? = None,
+  id~ : String = "charts-sparkline",
+) -> @Ui.ViewNode[Msg, R] {
+  declarative_canvas(batch, width, height, on_resize~, id~)
+}
+
+///|
+/// Sparkline canvas computed from values (no input).
+pub fn[Msg, R] sparkline(
+  values : Array[Double],
+  color : @color.Color,
+  width~ : Double = 96.0,
+  height~ : Double = 28.0,
+  min~ : Double? = None,
+  on_resize~ : ((Double, Double) -> Msg?)? = None,
+  id~ : String = "charts-sparkline",
+) -> @Ui.ViewNode[Msg, R] {
+  declarative_canvas(
+    @charts.render_sparkline(
+      values,
+      { x: 1.0, y: 1.0, w: width - 2.0, h: height - 2.0, },
+      color,
+      min~,
+    ).to_bytes(),
+    width,
+    height,
+    on_resize~,
+    id~,
+  )
+}

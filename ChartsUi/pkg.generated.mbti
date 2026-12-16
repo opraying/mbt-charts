@@ -22,7 +22,15 @@ pub fn[Msg, R] heatmap_chart(@ChartsCore.HeatmapStore, Double, Double, width? : 
 
 pub fn heatmap_rect(Double, Double) -> @ChartsCore.PlotRect
 
+pub fn[Msg, R] item_chart(@UiCanvas.DrawBatchBuilder, @ChartsCore.TooltipModel?, Double, Double, on_resize? : ((Double, Double) -> Msg?)?, on_input? : ((@UiHostCore.InputEvent) -> Msg?)?, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn item_rect(Double, Double, left? : Double, bottom? : Double) -> @ChartsCore.PlotRect
+
 pub fn[PProps] resolve_chart_theme(@Ui.ViewCtx[PProps], explicit? : @ChartsCore.ChartTheme) -> @ChartsCore.ChartTheme
+
+pub fn[Msg, R] sparkline(Array[Double], @Colors.Color, width? : Double, height? : Double, min? : Double?, on_resize? : ((Double, Double) -> Msg?)?, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn[Msg, R] sparkline_bytes(Bytes, width? : Double, height? : Double, on_resize? : ((Double, Double) -> Msg?)?, id? : String) -> @Ui.ViewNode[Msg, R]
 
 pub fn theme_from_kit_env(@UiKitAuthoring.KitEnv, dark? : Bool) -> @ChartsCore.ChartTheme
 
