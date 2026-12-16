@@ -305,16 +305,21 @@ pub fn[Msg, R] tooltip_card(
     )
   }
   @Ui.ViewBuilder::make("ui:vstack")
-  .prop_str("id", id + "-tooltip")
+  .key(id + "-tooltip")
   .prop_str("testid", id + "-tooltip")
   .prop_str(
-    "class", "bg-popover border border-border rounded-[6px] shadow-md px-[7px] py-[4px] gap-[2px] shrink-0",
+    "class", "gap-1 px-2.5 py-2 rounded-lg border border-border bg-popover shadow-md pointer-events-none",
   )
   .prop_num("width", card_w)
-  .prop_bool("hittest_visible", false)
   .prop_num("translate_x", x)
   .prop_num("translate_y", y)
-  .prop_str("layout_transition", "transform:timing:100:ease-out")
+  .prop_str(
+    "__motion_transition",
+    @UiHostCore.anim_spring(stiffness=420.0, damping=36.0).encode(),
+  )
+  .prop_bool("__motion_layout", false)
+  .prop_str("__presence_enter", @UiHostCore.PresenceEffect::Fade.encode())
+  .prop_str("__presence_exit", @UiHostCore.PresenceEffect::Fade.encode())
   .children(rows)
 }
 
