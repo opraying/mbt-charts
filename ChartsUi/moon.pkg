@@ -1,0 +1,23 @@
+// Declarative `ui:custom:canvas` ViewNode wrappers and `FeaturePlugin`
+// component installers over `ChartsCore`, `UiKitAuthoring`, and `PluginSpec` (`native+js`).
+import {
+  "opraying/colors/Colors" @color,
+  "opraying/ui/Ui",
+  "opraying/ui-core/UiCanvas",
+  "opraying/ui-core/UiHostCore",
+  "opraying/ui-kit/UiKitAuthoring",
+  "opraying/ui-kit/UiKitReactive",
+  "opraying/ui-kit/UiKitSpec",
+  "opraying/caps-ui/PluginSpec",
+  "opraying/charts/ChartsCore" @charts,
+}
+
+import {
+  "opraying/charts/ChartsUi" @charts_ui,
+  "opraying/caps-ui/PluginSpec",
+  "opraying/ui/Ui",
+  "opraying/ui-kit/UiKitAuthoring",
+  "opraying/ui-kit/UiKitSkinBuiltin" @skins,
+} for "test"
+
+supported_targets = "native+js"

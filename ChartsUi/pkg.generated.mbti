@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/charts/ChartsUi"
+
+import {
+  "opraying/caps-ui/PluginSpec",
+  "opraying/charts/ChartsCore",
+  "opraying/colors/Colors",
+  "opraying/ui-core/UiCanvas",
+  "opraying/ui-core/UiHostCore",
+  "opraying/ui-kit/UiKitAuthoring",
+  "opraying/ui/Ui",
+}
+
+// Values
+pub fn[Msg, R] bar_chart(Array[(String, Double)], width? : Double, height? : Double, palette? : Array[@Colors.Color], bg? : @Colors.Color, on_resize? : ((Double, Double) -> Msg?)?, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn[Node] charts_plugin() -> @PluginSpec.FeaturePlugin[Node]
+
+pub fn[Msg, R] declarative_canvas(Bytes, Double, Double, id? : String, resize_enabled? : Bool, on_resize? : ((Double, Double) -> Msg?)?, on_click? : (() -> Unit)?, on_pan_start? : ((@UiHostCore.PanGesture) -> Unit)?, on_pan_move? : ((@UiHostCore.PanGesture) -> Unit)?, on_pan_end? : ((@UiHostCore.PanGesture) -> Unit)?, on_zoom? : ((@UiHostCore.ZoomGesture) -> Unit)?, on_pointer_move? : ((Double, Double) -> Unit)?, on_pointer_down_msg? : ((Double, Double) -> Msg?)?, on_input? : ((@UiHostCore.InputEvent) -> Msg?)?, wheel? : @UiHostCore.WheelCapture, cursor? : String, damage? : @UiCanvas.CanvasDamage?, class_name? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn[Msg, R] heatmap_chart(@ChartsCore.HeatmapStore, Double, Double, width? : Double, height? : Double, percentiles? : Array[Double], bg? : @Colors.Color, on_input? : ((@UiHostCore.InputEvent) -> Msg?)?, pointer? : (Double, Double)?, on_resize? : ((Double, Double) -> Msg?)?, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn heatmap_rect(Double, Double) -> @ChartsCore.PlotRect
+
+pub fn[PProps] resolve_chart_theme(@Ui.ViewCtx[PProps], explicit? : @ChartsCore.ChartTheme) -> @ChartsCore.ChartTheme
+
+pub fn theme_from_kit_env(@UiKitAuthoring.KitEnv, dark? : Bool) -> @ChartsCore.ChartTheme
+
+pub fn[Msg, R] time_series_canvas(@ChartsCore.ChartEngine, width? : Double, height? : Double, theme? : @ChartsCore.ChartTheme, on_resize? : ((Double, Double) -> Msg?)?, on_input? : ((@UiHostCore.InputEvent) -> Msg?)?, native_tooltip? : Bool, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn[Msg, R] time_series_chart(@ChartsCore.ChartEngine, width? : Double, height? : Double, theme? : @ChartsCore.ChartTheme, on_resize? : ((Double, Double) -> Msg?)?, on_change? : (() -> Msg?)?, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn time_series_plot_rect(Double, Double) -> @ChartsCore.PlotRect
+
+pub fn[Msg, R] tooltip_card(@ChartsCore.TooltipModel, @ChartsCore.PlotRect, String) -> @Ui.ViewNode[Msg, R]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

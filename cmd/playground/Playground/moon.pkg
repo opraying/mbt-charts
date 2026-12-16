@@ -1,0 +1,7 @@
+import {
+  "opraying/charts/ChartsCore",
+  "opraying/charts/ChartsUi",
+  "opraying/ui/Ui",
+}
+
+supported_targets = "native+js"

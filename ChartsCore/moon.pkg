@@ -1,0 +1,20 @@
+// Pure, zero-FFI, zero-@Ui chart engine, scales, downsampling, M4 pyramid store,
+// interaction recognizer, design-system theme derivation, and HDB1 renderers (`native+js`).
+import {
+  "opraying/colors/Colors" @color,
+  "opraying/ui-core/UiCanvas",
+  "opraying/ui-core/UiHostCore",
+  "opraying/tailwind/TailwindTokens" @tokens,
+  "moonbitlang/core/double",
+  "moonbitlang/core/math",
+}
+
+import {
+  "opraying/ui-core/UiCanvas",
+  "opraying/ui-core/UiHostCore",
+  "opraying/charts/ChartsCore" @charts,
+  "opraying/colors/Colors" @color,
+  "opraying/tailwind/TailwindTokens" @tokens,
+} for "test"
+
+supported_targets = "native+js"
