@@ -8,7 +8,7 @@ Module `opraying/charts` (`supported_targets = "native+js"`): portable zero-FFI 
 | ----------------- | -------------------------------------------------------------------------------------- |
 | `ChartsCore/`     | Zero-`@Ui` chart engines, scales, downsampling, M4 pyramid store, HDB1 plot/overlay/bar/heatmap/items/tooltip renderers |
 | `ChartsUi/`       | Declarative `ui:custom:canvas` ViewNodes (`resize_enabled` + `KitEnv` theme linkage) & `charts_plugin()` |
-| `cmd/playground/` | Dev-only playground module (`opraying/charts-playground`, excluded from publish via `/cmd/`) |
+| `examples/playground/` | Dev-only playground module (`opraying/charts-playground`, excluded from publish via `/examples/`) |
 | `scripts/`        | `ci.sh` check and test runner for `native` and `js`                                    |
 
 ## Invariants
