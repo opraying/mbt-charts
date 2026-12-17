@@ -8,11 +8,14 @@ import {
   "opraying/ui-core/UiCanvas",
   "opraying/ui-core/UiHostCore",
   "opraying/ui-kit/UiKitAuthoring",
+  "opraying/ui-kit/UiKitSpec",
   "opraying/ui/Ui",
 }
 
 // Values
 pub fn[Msg, R] bar_chart(Array[(String, Double)], width? : Double, height? : Double, palette? : Array[@Colors.Color], bg? : @Colors.Color, on_resize? : ((Double, Double) -> Msg?)?, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn charts_component_specs() -> Array[@UiKitSpec.ComponentSpec]
 
 pub fn[Node] charts_plugin() -> @PluginSpec.FeaturePlugin[Node]
 

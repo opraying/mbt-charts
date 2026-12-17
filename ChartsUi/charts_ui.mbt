@@ -640,17 +640,30 @@ fn charts_heatmap_def() -> @UiKitAuthoring.ComponentDef[
 pub fn[Node] charts_plugin() -> @PluginSpec.FeaturePlugin[Node] {
   @PluginSpec.FeaturePlugin::new(name="opraying-charts", version="0.1.0", kit_defs=[
     fn(reg) {
-      match reg.add(charts_bar_def()) {
-        Ok(_) => ()
-        Err(e) => return Err(e)
+      for d in charts_component_defs() {
+        match reg.add(d) {
+          Ok(_) => ()
+          Err(e) => return Err(e)
+        }
       }
-      match reg.add(charts_time_series_def()) {
-        Ok(_) => ()
-        Err(e) => return Err(e)
-      }
-      reg.add(charts_heatmap_def())
+      Ok(())
     },
   ])
+}
+
+///|
+fn charts_component_defs() -> Array[
+  @UiKitAuthoring.ComponentDef[@UiKitAuthoring.BagProps],
+] {
+  [charts_bar_def(), charts_time_series_def(), charts_heatmap_def()]
+}
+
+///|
+/// The `ComponentSpec`s of every `charts:*` component `charts_plugin` installs:
+/// the input for TS / effect binding codegen
+/// (`UiKitCodegen::generate_ts_jsx_ui_for_specs`).
+pub fn charts_component_specs() -> Array[@UiKitSpec.ComponentSpec] {
+  charts_component_defs().map(fn(d) { d.spec() })
 }
 
 ///|
