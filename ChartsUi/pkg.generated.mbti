@@ -2,24 +2,36 @@
 package "opraying/charts/ChartsUi"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/caps-ui/PluginSpec",
   "opraying/charts/ChartsCore",
   "opraying/colors/Colors",
   "opraying/ui-core/UiCanvas",
   "opraying/ui-core/UiHostCore",
   "opraying/ui-kit/UiKitAuthoring",
+  "opraying/ui-kit/UiKitSkinCore",
   "opraying/ui-kit/UiKitSpec",
   "opraying/ui/Ui",
 }
 
 // Values
+pub const MAX_FRAME_WINDOW : Int32 = 300
+
 pub fn[Msg, R] bar_chart(Array[(String, Double)], width? : Double, height? : Double, palette? : Array[@Colors.Color], bg? : @Colors.Color, on_resize? : ((Double, Double) -> Msg?)?, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn bar_heights(Array[Double?], Double, max_val? : Double?, log_scale? : Bool, min_bar? : Double) -> Array[Double]
 
 pub fn charts_component_specs() -> Array[@UiKitSpec.ComponentSpec]
 
 pub fn[Node] charts_plugin() -> @PluginSpec.FeaturePlugin[Node]
 
+pub fn clamp_frame_window(Int32, FrameWindow) -> FrameWindow
+
 pub fn[Msg, R] declarative_canvas(Bytes, Double, Double, id? : String, resize_enabled? : Bool, on_resize? : ((Double, Double) -> Msg?)?, on_click? : (() -> Unit)?, on_pan_start? : ((@UiHostCore.PanGesture) -> Unit)?, on_pan_move? : ((@UiHostCore.PanGesture) -> Unit)?, on_pan_end? : ((@UiHostCore.PanGesture) -> Unit)?, on_zoom? : ((@UiHostCore.ZoomGesture) -> Unit)?, on_pointer_move? : ((Double, Double) -> Unit)?, on_pointer_down_msg? : ((Double, Double) -> Msg?)?, on_input? : ((@UiHostCore.InputEvent) -> Msg?)?, wheel? : @UiHostCore.WheelCapture, cursor? : String, damage? : @UiCanvas.CanvasDamage?, class_name? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn frame_scale(Array[FrameBar], FrameWindow, budget? : Double) -> Double
+
+pub fn[Msg, R] frame_timeline(Array[FrameBar], Array[SeriesTone], FrameWindow, budget? : Double, selected_index? : Int32?, on_pick? : ((Int32) -> Unit)?, height? : Double, palette? : @UiKitSkinCore.SemanticPalette?, id? : String) -> @Ui.ViewNode[Msg, R]
 
 pub fn[Msg, R] heatmap_chart(@ChartsCore.HeatmapStore, Double, Double, width? : Double, height? : Double, percentiles? : Array[Double], bg? : @Colors.Color, on_input? : ((@UiHostCore.InputEvent) -> Msg?)?, pointer? : (Double, Double)?, on_resize? : ((Double, Double) -> Msg?)?, id? : String) -> @Ui.ViewNode[Msg, R]
 
@@ -29,11 +41,19 @@ pub fn[Msg, R] item_chart(@UiCanvas.DrawBatchBuilder, @ChartsCore.TooltipModel?,
 
 pub fn item_rect(Double, Double, left? : Double, bottom? : Double) -> @ChartsCore.PlotRect
 
+pub fn pan_frame_window(Int32, FrameWindow, Int32) -> FrameWindow
+
 pub fn[PProps] resolve_chart_theme(@Ui.ViewCtx[PProps], explicit? : @ChartsCore.ChartTheme) -> @ChartsCore.ChartTheme
+
+pub fn segment_weights(Array[Double], max_val? : Double?, min_share? : Double) -> (Array[Double], Double)
+
+pub fn[Msg, R] spark_bar_chart(Array[Double?], max_val? : Double?, height? : Double, slots? : Int32, tone? : SeriesTone, log_scale? : Bool, palette? : @UiKitSkinCore.SemanticPalette?, id? : String) -> @Ui.ViewNode[Msg, R]
 
 pub fn[Msg, R] sparkline(Array[Double], @Colors.Color, width? : Double, height? : Double, min? : Double?, on_resize? : ((Double, Double) -> Msg?)?, id? : String) -> @Ui.ViewNode[Msg, R]
 
 pub fn[Msg, R] sparkline_bytes(Bytes, width? : Double, height? : Double, on_resize? : ((Double, Double) -> Msg?)?, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn[Msg, R] stacked_bar(Array[StackedSegment], max_val? : Double?, legend? : Bool, palette? : @UiKitSkinCore.SemanticPalette?, id? : String) -> @Ui.ViewNode[Msg, R]
 
 pub fn theme_from_kit_env(@UiKitAuthoring.KitEnv, dark? : Bool) -> @ChartsCore.ChartTheme
 
@@ -45,9 +65,39 @@ pub fn time_series_plot_rect(Double, Double) -> @ChartsCore.PlotRect
 
 pub fn[Msg, R] tooltip_card(@ChartsCore.TooltipModel, @ChartsCore.PlotRect, String) -> @Ui.ViewNode[Msg, R]
 
+pub fn zoom_frame_window(Int32, FrameWindow, Double, anchor? : Int32?) -> FrameWindow
+
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct FrameBar {
+  stages : Array[Double]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FrameWindow {
+  start : Int32
+  count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SeriesTone {
+  SeriesAccent
+  SeriesSuccess
+  SeriesWarning
+  SeriesDanger
+  SeriesInfo
+  SeriesMuted
+}
+
+pub(all) struct StackedSegment {
+  label : String
+  value : Double
+  tone : SeriesTone
+  text : String
+}
+pub fn StackedSegment::new(String, Double, SeriesTone, text? : String) -> Self
 
 // Type aliases
 

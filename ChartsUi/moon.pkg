@@ -6,10 +6,11 @@ import {
   "opraying/ui-core/UiCanvas",
   "opraying/ui-core/UiHostCore",
   "opraying/ui-kit/UiKitAuthoring",
-  "opraying/ui-kit/UiKitReactive",
+  "opraying/ui-kit/UiKitSkinCore" @skin,
   "opraying/ui-kit/UiKitSpec",
   "opraying/caps-ui/PluginSpec",
   "opraying/charts/ChartsCore" @charts,
+  "moonbitlang/core/math",
 }
 
 import {

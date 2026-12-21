@@ -262,7 +262,7 @@ pub fn[Msg, R] tooltip_card(
   let card_w = w + 6.0
   let (x, y) = model.origin(bounds, card_w, h=h + 4.0)
   let rows : Array[@Ui.ViewNode[Msg, R]] = [
-    @UiKitReactive.comp_text(
+    @UiKitAuthoring.comp_text(
       model.header,
       class="text-[11px] text-muted-foreground tabular-nums",
     ),
@@ -273,7 +273,7 @@ pub fn[Msg, R] tooltip_card(
     match row.color {
       Some(c) =>
         cells.push(
-          @UiKitReactive.comp_box(
+          @UiKitAuthoring.comp_box(
             class="rounded-[2px] shrink-0",
             width=Some(8.0),
             height=Some(8.0),
@@ -287,17 +287,17 @@ pub fn[Msg, R] tooltip_card(
     } else {
       "flex-1 text-[11px] text-muted-foreground"
     }
-    cells.push(@UiKitReactive.comp_text(row.label, class=label_cls))
+    cells.push(@UiKitAuthoring.comp_text(row.label, class=label_cls))
     if row.value != "" {
       cells.push(
-        @UiKitReactive.comp_text(
+        @UiKitAuthoring.comp_text(
           row.value,
           class="text-[11px] text-popover-foreground font-medium tabular-nums",
         ),
       )
     }
     rows.push(
-      @UiKitReactive.comp_row(
+      @UiKitAuthoring.comp_row(
         id="\{id}-tip-\{i}",
         class="items-center gap-[5px]" + dim,
         children=cells,
@@ -419,7 +419,7 @@ pub fn[Msg, R] time_series_chart(
     on_input~,
     id~,
   )
-  @UiKitReactive.comp_col(
+  @UiKitAuthoring.comp_col(
     id~,
     class="rounded-md shrink-0",
     width=Some(width),
@@ -454,7 +454,7 @@ pub fn[Msg, R] bar_chart(
     resize_enabled=on_resize is Some(_),
     on_resize~,
   )
-  @UiKitReactive.comp_col(
+  @UiKitAuthoring.comp_col(
     id~,
     class="overflow-hidden rounded-md shrink-0",
     width=Some(width),
@@ -500,7 +500,7 @@ pub fn[Msg, R] heatmap_chart(
       }
     None => ()
   }
-  @UiKitReactive.comp_col(
+  @UiKitAuthoring.comp_col(
     id~,
     class="rounded-md shrink-0",
     width=Some(width),
