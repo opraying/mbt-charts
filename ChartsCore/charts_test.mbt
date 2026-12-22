@@ -307,3 +307,33 @@ test "the heatmap keeps the newest max_columns columns and prunes in batches" {
   }
   assert_true(h.column_total(60L) == 0)
 }
+
+///|
+test "a moment is written with what the reader cannot tell from the chart" {
+  let ms = 1797253500000.0
+  let hour = 3600000.0
+  assert_eq(
+    @charts.format_moment(ms, span_ms=hour, step_ms=1000.0),
+    @charts.format_time_clock(ms),
+  )
+  assert_eq(
+    @charts.format_moment(3660000.0, span_ms=hour, step_ms=60000.0),
+    "01:01",
+  )
+  assert_eq(
+    @charts.format_moment(3600000.0, span_ms=72.0 * hour, step_ms=hour),
+    "Jan 01, 01:00",
+  )
+  assert_eq(
+    @charts.format_moment(0.0, span_ms=720.0 * hour, step_ms=24.0 * hour),
+    "Jan 01",
+  )
+}
+
+///|
+test "two weeks get a tick every other day" {
+  let day = 86400000.0
+  let ticks = @charts.TimeScale::new(0.0, 14.0 * day).ticks(12)
+  assert_eq(ticks.length(), 8)
+  assert_eq(ticks[1].value, 2.0 * day)
+}

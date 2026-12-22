@@ -340,11 +340,11 @@ pub fn donut_tooltip(
     rows: [
       TooltipRow::series(
         item_color(theme, i, d.color),
-        "value",
+        "Value",
         format_value(d.value, unit~),
       ),
       TooltipRow::detail(
-        "share",
+        "Share",
         fixed_1(if total > 0.0 { d.value / total * 100.0 } else { 0.0 }) + "%",
       ),
     ],
@@ -488,7 +488,7 @@ pub fn ranked_tooltip(
   let rows = [
     TooltipRow::series(
       item_color(theme, i, it.color),
-      "value",
+      "Value",
       format_value(it.value, unit~),
     ),
   ]
@@ -733,7 +733,7 @@ pub fn histogram_tooltip(
     rows: [
       TooltipRow::series(theme.palette[0], "count", h.counts[i].to_string()),
       TooltipRow::detail(
-        "share",
+        "Share",
         fixed_1(h.counts[i].to_double() / total.to_double() * 100.0) + "%",
       ),
       TooltipRow::detail(
@@ -938,9 +938,9 @@ pub fn scatter_tooltip(
         "duration",
         format_value(p.y, unit~),
       ),
-      TooltipRow::detail("at", format_time_clock(p.x)),
-      TooltipRow::detail("trace", truncate_label(p.id, 12)),
-      TooltipRow::detail("status", if p.is_error { "error" } else { "ok" }),
+      TooltipRow::detail("Time", format_time_clock(p.x)),
+      TooltipRow::detail("Trace", truncate_label(p.id, 12)),
+      TooltipRow::detail("Status", if p.is_error { "Error" } else { "OK" }),
     ],
   })
 }

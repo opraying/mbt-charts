@@ -690,8 +690,8 @@ pub fn heatmap_tooltip(
       "latency",
       format_value(lo, unit~) + " – " + format_value(hi, unit~),
     ),
-    TooltipRow::detail("requests", count.to_string()),
-    TooltipRow::detail("of column", share.to_string() + "%"),
+    TooltipRow::detail("Requests", count.to_string()),
+    TooltipRow::detail("Of column", share.to_string() + "%"),
   ]
   match store.exemplar_at(col, b) {
     Some(ex) =>

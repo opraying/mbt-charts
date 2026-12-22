@@ -72,6 +72,8 @@ pub fn flame_palette() -> Array[@Colors.Color]
 
 pub fn format_date_short(Double) -> String
 
+pub fn format_moment(Double, span_ms~ : Double, step_ms~ : Double) -> String
+
 pub fn format_time_clock(Double) -> String
 
 pub fn format_value(Double, unit? : String) -> String

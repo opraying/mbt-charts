@@ -76,8 +76,18 @@ pub fn tooltip_model(
   }
   let header = match engine.store() {
     Some(st) if engine.cursor_index() >= 0 &&
-      engine.cursor_index() < st.length() =>
-      format_time_clock(st.x(engine.cursor_index()))
+      engine.cursor_index() < st.length() => {
+      let i = engine.cursor_index()
+      let (x0, x1) = engine.viewport()
+      let step = if st.length() < 2 {
+        0.0
+      } else if i > 0 {
+        st.x(i) - st.x(i - 1)
+      } else {
+        st.x(1) - st.x(0)
+      }
+      format_moment(st.x(i), span_ms=x1 - x0, step_ms=step)
+    }
     _ => ""
   }
   Some({ x: rect.plot_x(fc).round() + 0.5, y: None, header, rows, })

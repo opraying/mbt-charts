@@ -185,6 +185,31 @@ pub fn truncate_label(s : String, max_chars : Int32) -> String {
 }
 
 ///|
+/// The moment `ms` as a reader needs it when `span_ms` is in view and samples
+/// are `step_ms` apart: with its day beyond a day, without the seconds when
+/// they say nothing.
+pub fn format_moment(
+  ms : Double,
+  span_ms~ : Double,
+  step_ms~ : Double,
+) -> String {
+  if step_ms >= 86400000.0 {
+    return format_date_short(ms)
+  }
+  let clock = format_time_clock(ms)
+  let clock = if step_ms >= 60000.0 {
+    clock.unsafe_substring(start=0, end=5)
+  } else {
+    clock
+  }
+  if span_ms > 86400000.0 {
+    format_date_short(ms) + ", " + clock
+  } else {
+    clock
+  }
+}
+
+///|
 /// Format epoch-ms as `HH:MM:SS` (UTC, matching `TimeScale` labels).
 pub fn format_time_clock(ms : Double) -> String {
   let sec_total = (ms / 1000.0).floor().to_int64()
