@@ -338,10 +338,10 @@ test "format_value units and cursor readout render path" {
   let mut saw_value250 = false
   for c in @UiCanvas.draw_batch_decode(bytes).unwrap() {
     match c {
-      DrawText(t, _, _, _, _, _, _, _, _, _) if t == "deploy" =>
+      DrawText(t, _, _, _, _, _, _, _, _, _, ..) if t == "deploy" =>
         saw_deploy = true
-      DrawText(t, _, _, _, _, _, _, _, _, _) if t == "SLO" => saw_slo = true
-      DrawText(t, _, _, _, _, _, _, _, _, _) if t == "250ms" =>
+      DrawText(t, _, _, _, _, _, _, _, _, _, ..) if t == "SLO" => saw_slo = true
+      DrawText(t, _, _, _, _, _, _, _, _, _, ..) if t == "250ms" =>
         saw_value250 = true
       _ => ()
     }

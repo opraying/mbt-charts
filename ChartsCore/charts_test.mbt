@@ -81,7 +81,7 @@ fn batch_texts(bytes : Bytes) -> Array[String] {
   let out : Array[String] = []
   for cmd in @UiCanvas.draw_batch_decode(bytes).unwrap() {
     match cmd {
-      DrawText(text, _, _, _, _, _, _, _, _, _) => out.push(text)
+      DrawText(text, _, _, _, _, _, _, _, _, _, ..) => out.push(text)
       _ => ()
     }
   }
@@ -159,7 +159,7 @@ test "tooltip card lists every visible series and flips at the right edge" {
     for c in cmds {
       match c {
         StrokeRoundRect(cx, _, _, _, _, _, _, _, _, _, _) => x = cx
-        DrawText(t, _, _, _, _, _, _, _, _, _) if t == "a" || t == "b" =>
+        DrawText(t, _, _, _, _, _, _, _, _, _, ..) if t == "a" || t == "b" =>
           labels = labels + 1
         _ => ()
       }
