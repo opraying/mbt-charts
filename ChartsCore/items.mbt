@@ -582,6 +582,44 @@ pub fn histogram_hit(
 }
 
 ///|
+/// Round values between `lo` and `hi` for the axis of a histogram: 1, 2, 5 and
+/// their tens when it grows by factors, whole parts of a minute for seconds.
+fn histogram_ticks(
+  lo : Double,
+  hi : Double,
+  log : Bool,
+  unit : String,
+) -> Array[Double] {
+  if log && lo > 0.0 {
+    let out : Array[Double] = []
+    let mut ten = @math.pow(10.0, (@math.ln(lo) / @math.ln(10.0)).floor())
+    while ten <= hi {
+      for m in [1.0, 2.0, 5.0] {
+        if ten * m >= lo && ten * m <= hi {
+          out.push(ten * m)
+        }
+      }
+      ten = ten * 10.0
+    }
+    return out
+  }
+  if unit == "s" && hi - lo > 10.0 {
+    for step in [5.0, 10.0, 15.0, 30.0, 60.0, 120.0, 300.0, 600.0] {
+      if (hi - lo) / step <= 6.0 {
+        let out : Array[Double] = []
+        let mut v = (lo / step).ceil() * step
+        while v <= hi {
+          out.push(v)
+          v = v + step
+        }
+        return out
+      }
+    }
+  }
+  generate_ticks(lo, hi, 5.0)
+}
+
+///|
 /// Histogram bars in `rect` (bins equally wide on screen) with a value
 /// axis below and labelled marker lines (e.g. p50 / p95 / p99).
 pub fn render_histogram(
@@ -637,7 +675,7 @@ pub fn render_histogram(
       out.fill_rect(x, rect.y, bw, rect.h, tr, tg, tb, a=0.05)
     }
   }
-  // Value axis: the outer edges plus every sixth edge.
+  // Value axis: round values, wherever the bins begin.
   let lo = h.edges[0]
   let hi = h.edges[h.edges.length() - 1]
   let log = h.edges.length() > 2 &&
@@ -652,21 +690,33 @@ pub fn render_histogram(
     }
     rect.x + t.max(0.0).min(1.0) * rect.w
   }
-  let step = (n / 5).max(1)
-  let mut k = 0
-  while k <= n {
-    let x = rect.x + k.to_double() * bw
+  let mut free = rect.x - 1.0
+  for v in histogram_ticks(lo, hi, log, unit) {
+    let x = pos(v)
+    // Never one over the other, nor past the ends.
+    let half = 16.0
+    if x - half < free {
+      if x > rect.x + half {
+        continue
+      }
+    }
+    free = x + half
     out.draw_text(
-      format_value(h.edges[k], unit~),
+      format_value(v, unit~),
       x,
       rect.y + rect.h + 14.0,
       10.0,
       mr,
       mg,
       mb,
-      align=if k == 0 { Left } else if k == n { Right } else { Center },
+      align=if x < rect.x + half {
+        Left
+      } else if x > rect.x + rect.w - half {
+        Right
+      } else {
+        Center
+      },
     )
-    k = k + step
   }
   for i, mk in markers {
     let (name, v) = mk
