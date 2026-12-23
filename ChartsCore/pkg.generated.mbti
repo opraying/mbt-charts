@@ -122,6 +122,8 @@ pub fn scatter_tooltip(Array[ScatterPoint], ScatterView, PlotRect, ItemHover, Ch
 
 pub fn scatter_view_of(Array[ScatterPoint], log_y? : Bool) -> ScatterView
 
+pub fn set_time_zone((Double) -> Double) -> Unit
+
 pub fn tooltip_model(ChartEngine, PlotRect, ChartTheme) -> TooltipModel?
 
 pub fn truncate_label(String, Int32) -> String

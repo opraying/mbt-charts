@@ -648,6 +648,7 @@ pub fn TimeScale::invert(self : TimeScale, f : Double) -> Double {
 
 ///|
 fn format_time_label(ms : Double, step_ms : Double) -> String {
+  let ms = wall_ms(ms)
   let sec_total = (ms / 1000.0).floor().to_int64()
   let secs_in_day = (sec_total % 86400L + 86400L) % 86400L
   let hh = (secs_in_day / 3600L).to_int()
@@ -688,13 +689,19 @@ pub fn TimeScale::ticks(self : TimeScale, count : Int32) -> Array[Tick] {
       break
     }
   }
-  let start = (lo / step).ceil() * step
+  // Round on the clock of the reader: a day begins at their midnight.
+  let mut wall = (wall_ms(lo) / step).ceil() * step
   let out : Array[Tick] = []
-  let mut t = start
   let mut guard_cnt = 0
-  while t <= hi && guard_cnt < 256 {
-    out.push({ at: self.at(t), value: t, label: format_time_label(t, step), })
-    t = t + step
+  while guard_cnt < 256 {
+    let t = wall_to_ms(wall)
+    if t > hi {
+      break
+    }
+    if t >= lo {
+      out.push({ at: self.at(t), value: t, label: format_time_label(t, step), })
+    }
+    wall = wall + step
     guard_cnt = guard_cnt + 1
   }
   out

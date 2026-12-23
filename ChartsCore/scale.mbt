@@ -210,8 +210,34 @@ pub fn format_moment(
 }
 
 ///|
-/// Format epoch-ms as `HH:MM:SS` (UTC, matching `TimeScale` labels).
+let time_zone : Ref[(Double) -> Double] = Ref(fn(_) { 0.0 })
+
+///|
+/// Tell every chart the clock its readers live by: `offset_ms` gives how far
+/// that clock is ahead of UTC at a moment (epoch milliseconds), in
+/// milliseconds. Charts read UTC until told.
+pub fn set_time_zone(offset_ms : (Double) -> Double) -> Unit {
+  time_zone.val = offset_ms
+}
+
+///|
+/// The moment `ms` as the clock on the wall counts it.
+fn wall_ms(ms : Double) -> Double {
+  ms + (time_zone.val)(ms)
+}
+
+///|
+/// The moment at which the clock on the wall counts `wall`.
+fn wall_to_ms(wall : Double) -> Double {
+  // Once more from the first answer: the clock may have been changed between.
+  let near = wall - (time_zone.val)(wall)
+  wall - (time_zone.val)(near)
+}
+
+///|
+/// Format epoch-ms as `HH:MM:SS`, by the clock of `set_time_zone`.
 pub fn format_time_clock(ms : Double) -> String {
+  let ms = wall_ms(ms)
   let sec_total = (ms / 1000.0).floor().to_int64()
   let secs = (sec_total % 86400L + 86400L) % 86400L
   let hh = (secs / 3600L).to_int()
@@ -221,9 +247,10 @@ pub fn format_time_clock(ms : Double) -> String {
 }
 
 ///|
-/// Format epoch-ms as a short UTC calendar date: `"Dec 03"`.
+/// Format epoch-ms as a short calendar date, `"Dec 03"`, in the zone of
+/// `set_time_zone`.
 pub fn format_date_short(ms : Double) -> String {
-  let days = (ms / 86400000.0).floor().to_int64()
+  let days = (wall_ms(ms) / 86400000.0).floor().to_int64()
   let (_, month, day) = civil_from_days(days)
   let names = [
     "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov",
